@@ -3,7 +3,7 @@
 
 Flags endpoint paths, HTTP status codes, code-quoted names, file paths, file names
 with extensions, and superlatives. Exit 0 when clean, 1 with findings.
-Usage: python3 check_mandates.py architect.md developer.md language.md
+Usage: python3 check_mandates.py mandates/*.md
 """
 import re
 import sys

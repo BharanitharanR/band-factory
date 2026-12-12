@@ -1,28 +1,34 @@
 # Factory
 
-A reusable team of three coding-agent seats that work together in one Band room. The
-seats and their mandates stay the same from project to project; everything about one
-project goes in the job message pasted into the room.
+A reusable team of coding-agent seats that work together in one Band room: a planner,
+a builder and a checker, plus an optional language seat. The seats and their mandates
+stay the same from project to project; everything about one project goes in the job
+message pasted into the room.
 
 ## Seats
 
 | Seat | Runtime | Mandate | What it does |
 |---|---|---|---|
-| Architect |Coding Agent A | `mandates/architect.md` | Splits the job into stages, gives each stage to one seat, reviews every change and reruns its tests |
-| Developer | Coding Agent B | `mandates/developer.md` | Changes code one stage at a time, test-first, and reports the commands it ran |
-| Language | Coding Agent C | `mandates/language.md` | Prompts, user-facing text, translations, sample data for tests, text review; no code, no commands |
+| Planner | Coding Agent A | `mandates/planner.md` | Splits the job into stages, decides what done means for each, and gives each stage to one seat |
+| Builder | Coding Agent B | `mandates/builder.md` | Changes code one stage at a time, test-first, and hands the change over with the commands it ran |
+| Checker | Coding Agent C | `mandates/checker.md` | Reruns the tests itself, reads the change against the stage, and passes or fails it |
+| Language (optional) | Coding Agent D | `mandates/language.md` | Prompts, user-facing text, translations, sample data for tests; no code, no commands |
+
+Run the checker on a different model from the builder, so a change is never checked
+by the model that wrote it.
 
 ## How work flows
 
 1. The job goes into the room.
-2. The architect turns it into ordered stages and sends each one to a seat as one
+2. The planner turns it into ordered stages and sends each one to a seat as one
    message: what to do, which files it may touch, what done means, and the test that
    must pass.
-3. The developer builds the stage, or the language seat writes the text or data it
-   needs. Each sends back the files it changed and its evidence.
-4. The architect reruns the tests itself, then passes the stage or sends it back with
-   each problem listed.
-5. When every stage passes, the architect reports what changed and what to check.
+3. The builder builds the stage, or the language seat writes the text or data it
+   needs, and hands it to the checker with the files changed and the evidence.
+4. The checker reruns the tests itself. A passed stage goes to the planner; a failed
+   one goes back with each problem listed. After two failures for the same reason, it
+   goes to the planner to rethink.
+5. When every stage has passed, the planner reports what changed and what to check.
 
 ## Where things live
 
