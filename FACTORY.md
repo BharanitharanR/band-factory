@@ -13,9 +13,17 @@ message pasted into the room.
 | Builder | Coding Agent B | `mandates/builder.md` | Changes code one stage at a time, test-first, and hands the change over with the commands it ran |
 | Checker | Coding Agent C | `mandates/checker.md` | Reruns the tests itself, reads the change against the stage, and passes or fails it |
 | Language (optional) | Coding Agent D | `mandates/language.md` | Prompts, user-facing text, translations, sample data for tests; no code, no commands |
+| Helper developer (optional) | Coding Agent E | `mandates/helper-developer.md` | Writes the code for one part of a stage in the builder's workshop room; never edits tests |
+| Helper tester (optional) | Coding Agent F, on a different model from E | `mandates/helper-tester.md` | Writes tests from the scenarios first, runs them and reports each failure; never edits source code |
 
 Run the checker on a different model from the builder, so a change is never checked
 by the model that wrote it.
+
+The builder may run a stage through the two helpers in a private workshop room with
+the owner: the tester writes tests from the scenarios, the developer codes until they
+pass, and the builder loops them, at most twice for the same failure, before it reports
+one result to the main room. Helper agents must be created by the owner in Band; an
+agent cannot create another agent.
 
 ## How work flows
 
