@@ -9,7 +9,7 @@ message pasted into the room.
 
 | Seat | Runtime | Mandate | What it does |
 |---|---|---|---|
-| Planner | Coding Agent A | `mandates/planner.md` | Splits the job into stages, decides what done means for each, and gives each stage to one seat |
+| Planner | Coding Agent A, with OpenSpec | `mandates/planner.md` | Writes the job as an OpenSpec change (proposal, requirements with scenarios, design, tasks), validates it, hands out stages and archives the change at the end |
 | Builder | Coding Agent B | `mandates/builder.md` | Changes code one stage at a time, test-first, and hands the change over with the commands it ran |
 | Checker | Coding Agent C | `mandates/checker.md` | Reruns the tests itself, reads the change against the stage, and passes or fails it |
 | Language (optional) | Coding Agent D | `mandates/language.md` | Prompts, user-facing text, translations, sample data for tests; no code, no commands |
@@ -20,15 +20,24 @@ by the model that wrote it.
 ## How work flows
 
 1. The job goes into the room.
-2. The planner turns it into ordered stages and sends each one to a seat as one
-   message: what to do, which files it may touch, what done means, and the test that
-   must pass.
-3. The builder builds the stage, or the language seat writes the text or data it
-   needs, and hands it to the checker with the files changed and the evidence.
-4. The checker reruns the tests itself. A passed stage goes to the planner; a failed
+2. The planner writes it as an OpenSpec change in the project and validates it. It
+   then sends each stage to a seat as one message: the change, the task numbers, which
+   files it may touch, and the scenarios that must pass.
+3. The builder builds the stage and ticks its tasks, or the language seat writes the
+   text or data it needs, and hands it to the checker with the files changed and the
+   evidence.
+4. The checker reruns the tests itself and checks each scenario of the stage. A passed stage goes to the planner; a failed
    one goes back with each problem listed. After two failures for the same reason, it
    goes to the planner to rethink.
-5. When every stage has passed, the planner reports what changed and what to check.
+5. When every task has passed, the planner archives the change, so the project's
+   specs now describe what was built, and reports what changed and what to check.
+
+## OpenSpec
+
+The plan lives in the project, not in the room: OpenSpec keeps each piece of work as a
+change folder with a proposal, requirements with scenarios, a design and a numbered
+task list, and merges it into the project's specs when it is archived. Every seat reads
+the same change, so a stage message only needs the change name and task numbers.
 
 ## Where things live
 
