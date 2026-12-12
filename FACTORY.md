@@ -8,9 +8,9 @@ project goes in the job message pasted into the room.
 
 | Seat | Runtime | Mandate | What it does |
 |---|---|---|---|
-| Architect | Claude Code | `mandates/architect.md` | Splits the job into stages, gives each stage to one seat, reviews every change and reruns its tests |
-| Developer | Codex | `mandates/developer.md` | Changes code one stage at a time, test-first, and reports the commands it ran |
-| Language | Gemini Lite (custom ACP agent in `seats/gemini-lite`) | `mandates/language.md` | Prompts, user-facing text, translations, sample data for tests, text review; no code, no commands |
+| Architect |Coding Agent A | `mandates/architect.md` | Splits the job into stages, gives each stage to one seat, reviews every change and reruns its tests |
+| Developer | Coding Agent B | `mandates/developer.md` | Changes code one stage at a time, test-first, and reports the commands it ran |
+| Language | Coding Agent C | `mandates/language.md` | Prompts, user-facing text, translations, sample data for tests, text review; no code, no commands |
 
 ## How work flows
 
@@ -40,7 +40,3 @@ project goes in the job message pasted into the room.
   "Says no when" line, in generic words.
 - Never commit keys, tokens or `.env` files.
 
-## Reused work
-
-Everything here was written before any hackathon kick-off: the mandates, the Gemini
-Lite seat and the mandate checker.
